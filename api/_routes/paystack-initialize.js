@@ -23,14 +23,13 @@ module.exports=async function(req,res){
       try {
         created=await c.authRequest("admin/users",{method:"POST",body:JSON.stringify({email,password,email_confirm:true,user_metadata:{full_name:name,role:"student"}})});
       } catch(e) {
-        // A previous attempt may have created the Auth user before a later
-        // database write failed. Recover that student account for safe retry.
+        // Never silently reuse an existing Auth user: its password may differ
+        // from the one entered in this registration attempt. Existing accounts
+        // must sign in or use the verified password-recovery flow.
         if(e.status===422||e.status===400||e.status===409){
-          const listed=await c.authRequest("admin/users?page=1&per_page=1000");
-          const existing=(listed.users||[]).find(u=>String(u.email||"").toLowerCase()===email);
-          if(existing && existing.user_metadata?.role==="student") created=existing;
-          else return c.fail(res,409,"An account with this email already exists. Sign in instead, or use another email.");
-        } else throw e;
+          return c.fail(res,409,"An account with this email already exists. Sign in or use Forgot password; do not pay again.");
+        }
+        throw e;
       }
       userId=created.id||created.user?.id;
       if(!userId) return c.fail(res,502,"Supabase did not return a student account.");
