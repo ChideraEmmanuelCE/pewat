@@ -1,5 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Pewat P mark">
-<rect x="5" y="5" width="118" height="118" rx="34" fill="#F28E76"/>
-<path d="M43 101V27h31c22 0 34 12 34 31S96 89 74 89H61v12H43zm18-29h12c11 0 17-5 17-14s-6-14-17-14H61v28z" fill="#4B3028"/>
-<path d="M14 114h100" stroke="#4B3028" stroke-width="5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Pewat blue P mark">
+  <defs>
+    <linearGradient id="pewatBlue" x1="12" y1="10" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8ED8FF"/>
+      <stop offset=".48" stop-color="#348FE0"/>
+      <stop offset="1" stop-color="#164A91"/>
+    </linearGradient>
+    <linearGradient id="pewatLight" x1="40" y1="28" x2="92" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D9F1FF"/>
+    </linearGradient>
+  </defs>
+  <path d="M39 13h36c25 0 41 15 41 38S100 89 75 89H60v26H39V13zm21 19v38h14c13 0 21-6 21-19s-8-19-21-19H60z" fill="url(#pewatBlue)"/>
+  <path d="M20 113h84" fill="none" stroke="#164A91" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="25" cy="26" r="7" fill="#8ED8FF"/>
 </svg>
