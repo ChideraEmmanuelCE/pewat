@@ -1,18 +1,17 @@
 :root {
-  --navy:#174A78;
-  --yellow:#8CCBFA;
-  --white:#F4FAFF;
-  --black:#153B5C;
-  --cream:#F4FAFF;
-  --muted:#58758F;
-  --line:#D8EAF7;
-  --surface:#EAF5FD;
-  --teal:#9ED9F5;
-  --lilac:#D5E9FF;
-  --peach:#B9E0FB;
+  --navy:#164A91;
+  --yellow:#65B9F2;
+  --white:#F7FBFF;
+  --black:#173B63;
+  --cream:#F2F8FF;
+  --muted:#6483A5;
+  --line:#D3E6F8;
+  --surface:#EAF4FF;
+  --teal:#9AD9F8;
+  --lilac:#C9E3FF;
+  --peach:#B5D8FA;
   --ease:cubic-bezier(.2,.75,.25,1);
 }
-
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body {
@@ -44,13 +43,13 @@ a { color:var(--black); text-decoration:none; }
 .brand-mark {
   width:42px;
   height:42px;
-  border:1px solid var(--navy);
+  border:0;
   border-radius:50%;
-  background:var(--yellow);
+  background:transparent;
   display:grid;
   place-items:center;
   font-family:Georgia,serif;
-  box-shadow:5px 5px 0 var(--navy);
+  box-shadow:none;
 }
 .nav-links { display:flex; align-items:center; gap:24px; font-size:14px; font-weight:750; }
 .nav-links a { border-bottom:2px solid transparent; padding:8px 0; }
