@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Pewat P mark">
+<rect x="5" y="5" width="118" height="118" rx="34" fill="#F28E76"/>
+<path d="M43 101V27h31c22 0 34 12 34 31S96 89 74 89H61v12H43zm18-29h12c11 0 17-5 17-14s-6-14-17-14H61v28z" fill="#4B3028"/>
+<path d="M14 114h100" stroke="#4B3028" stroke-width="5" stroke-linecap="round"/>
+</svg>
