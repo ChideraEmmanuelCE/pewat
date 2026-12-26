@@ -1,1 +1,1 @@
-module.exports=require("../../_routes/paystack-initialize.js");
+module.exports=require("../_routes/paystack-initialize.js");
