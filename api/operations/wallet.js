@@ -1,1 +1,1 @@
-module.exports=require("../../_routes/operations-wallet.js");
+module.exports=require("../_routes/operations-wallet.js");
