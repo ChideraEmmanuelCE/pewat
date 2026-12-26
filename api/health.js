@@ -1,1 +1,1 @@
-module.exports=require("../_routes/health.js");
+module.exports=require("./_routes/health.js");
