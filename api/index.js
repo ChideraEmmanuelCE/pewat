@@ -24,5 +24,6 @@ module.exports = async function(req, res) {
     return res.end(JSON.stringify({ error: "API endpoint not found." }));
   }
   if (action) req.query = { ...(req.query || {}), action };
-  return handler(req, res);
+  await handler(req, res);
+  if (req._methodNotAllowed && !res.writableEnded) return require("./_lib/core").fail(res, 405, "Method not allowed.");
 };
