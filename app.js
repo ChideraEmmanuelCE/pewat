@@ -486,6 +486,34 @@ function renderAuthFields(role,mode){
     : role==="Teacher"
       ? `<div class="field"><label>Full name</label><input name="name" required maxlength="120" placeholder="Teacher full name"></div><div class="field"><label>Email address</label><input name="email" type="email" required maxlength="254" placeholder="teacher@school.com"></div>${subjectChoiceField("Teaching subjects","Select the subjects you are qualified to teach.")}<div class="field"><label>Maximum student capacity</label><input name="capacity" type="number" min="1" max="500" value="30"></div><div class="field"><label>Password</label><input name="password" type="password" required minlength="8" maxlength="72" placeholder="At least 8 characters"></div>`
       : `<div class="field"><label>Full name</label><input name="name" required maxlength="120" placeholder="Student full name"></div><div class="field"><label>Email address</label><input name="email" type="email" required maxlength="254" placeholder="student@email.com"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label>Age</label><input name="age" type="number" min="5" max="16" required placeholder="Age 5–16"></div><div class="field"><label>School (optional)</label><input name="school" maxlength="160" placeholder="School name"></div></div>${subjectChoiceField("Choose learning subjects","Select at least one subject. You can choose both.")}<div class="field"><label>Parent or guardian name (ages 5–12)</label><input name="guardian" maxlength="120" placeholder="Guardian name"></div><div class="field"><label>Guardian contact (ages 5–12)</label><input name="guardianContact" maxlength="160" type="text" placeholder="Phone or email"></div><div class="field"><label>Password</label><input name="password" type="password" required minlength="8" maxlength="72" placeholder="At least 8 characters"></div>`;
+  attachPasswordVisibility();
+}
+
+function attachPasswordVisibility(){
+  $("#authFields input[type=password]")?.forEach?.(()=>{});
+  document.querySelectorAll("#authFields input[type=password]").forEach(input=>{
+    const field=input.closest(".field");
+    if(!field||field.querySelector(".password-visibility"))return;
+    field.style.position="relative";
+    input.style.paddingRight="48px";
+    const toggle=document.createElement("button");
+    toggle.type="button";
+    toggle.className="password-visibility";
+    toggle.setAttribute("aria-label","Show password");
+    toggle.setAttribute("aria-pressed","false");
+    toggle.style.cssText="position:absolute;right:10px;top:31px;width:38px;height:38px;border:0;background:transparent;color:var(--navy);display:grid;place-items:center;cursor:pointer;border-radius:8px";
+    const eye='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const hiddenEye='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.8M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/></svg>';
+    toggle.innerHTML=eye;
+    toggle.addEventListener("click",()=>{
+      const visible=input.type==="password";
+      input.type=visible?"text":"password";
+      toggle.setAttribute("aria-label",visible?"Hide password":"Show password");
+      toggle.setAttribute("aria-pressed",String(visible));
+      toggle.innerHTML=visible?hiddenEye:eye;
+    });
+    field.appendChild(toggle);
+  });
 }
 
 function ageTier(age){ if(age<=8) return "Junior"; if(age<=12) return "Intermediate"; return "Senior"; }
