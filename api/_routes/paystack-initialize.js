@@ -20,11 +20,23 @@ module.exports=async function(req,res){
     let userId=enrolment?.student_id;
     if(!userId){
       let created;
-      try { created=await c.authRequest("admin/users",{method:"POST",body:JSON.stringify({email,password,email_confirm:true,user_metadata:{full_name:name,role:"student"}})}); }
-      catch(e) { return c.fail(res,409,"An account with this email already exists. Sign in instead, or use another email."); }
+      try {
+        created=await c.authRequest("admin/users",{method:"POST",body:JSON.stringify({email,password,email_confirm:true,user_metadata:{full_name:name,role:"student"}})});
+      } catch(e) {
+        // A previous attempt may have created the Auth user before a later
+        // database write failed. Recover that student account for safe retry.
+        if(e.status===422||e.status===400||e.status===409){
+          const listed=await c.authRequest("admin/users?page=1&per_page=1000");
+          const existing=(listed.users||[]).find(u=>String(u.email||"").toLowerCase()===email);
+          if(existing && existing.user_metadata?.role==="student") created=existing;
+          else return c.fail(res,409,"An account with this email already exists. Sign in instead, or use another email.");
+        } else throw e;
+      }
       userId=created.id||created.user?.id;
       if(!userId) return c.fail(res,502,"Supabase did not return a student account.");
-      await c.update("profiles","id=eq."+userId,{full_name:name,email,role:"student",is_active:false});
+      // profiles.id references auth.users(id); upsert the parent row before
+      // inserting student_profiles to satisfy its foreign-key constraint.
+      await c.upsert("profiles",{id:userId,full_name:name,email,role:"student",is_active:false},"id");
       await c.upsert("student_profiles",{user_id:userId,age_at_registration:age,guardian_name:c.clean(b.guardian,120),guardian_phone:c.clean(b.guardianContact,160),school_name:c.clean(b.school,160)},"user_id");
       for(const subject of chosen) await c.upsert("student_subjects",{student_id:userId,subject_id:subject.id},"student_id,subject_id");
       const createdEnrolments=await c.insert("enrolments",{student_id:userId,status:"pending_payment",amount_kobo:c.FEE_KOBO,currency:"NGN",idempotency_key:key});
