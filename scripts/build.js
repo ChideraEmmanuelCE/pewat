@@ -3,9 +3,6 @@ const path=require("node:path");
 const {execFileSync}=require("node:child_process");
 const required=[
   "index.html","app.js","styles.css","api/_lib/core.js","api/[...route].js",
-  "api/health.js","api/auth/session.js","api/auth/login.js","api/auth/logout.js","api/auth/profile.js",
-  "api/student/data.js","api/student/actions.js","api/teacher/data.js","api/teacher/actions.js","api/teacher/register.js",
-  "api/operations/data.js","api/operations/actions.js","api/operations/wallet.js","api/paystack/initialize.js","api/paystack/verify.js",
   "api/_routes/auth.js","api/_routes/teacher-register.js","api/_routes/teacher-data.js","api/_routes/teacher-actions.js",
   "api/_routes/tutor-application.js","api/_routes/student-data.js","api/_routes/student-actions.js",
   "api/_routes/operations-data.js","api/_routes/operations-actions.js","api/_routes/operations-wallet.js",
