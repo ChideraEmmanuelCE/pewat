@@ -2,7 +2,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const {execFileSync}=require("node:child_process");
 const required=[
-  "index.html","app.js","styles.css","api/_lib/core.js","api/[...route].js",
+  "index.html","app.js","styles.css","api/_lib/core.js","api/index.js",
   "api/_routes/auth.js","api/_routes/teacher-register.js","api/_routes/teacher-data.js","api/_routes/teacher-actions.js",
   "api/_routes/tutor-application.js","api/_routes/student-data.js","api/_routes/student-actions.js",
   "api/_routes/operations-data.js","api/_routes/operations-actions.js","api/_routes/operations-wallet.js",
