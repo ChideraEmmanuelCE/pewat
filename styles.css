@@ -1601,3 +1601,65 @@ input,select,textarea{color:var(--ink)}
  .wallet-stat-grid{grid-template-columns:1fr}
  .teacher-wallet-banner-meta{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Pewat teacher and school operations portals — coordinated blue system. */
+.portal-teacher,.portal-operations{
+  --portal-ink:#164A91;--portal-blue:#267BC0;--portal-sky:#65B9F2;
+  --portal-pale:#EAF4FF;--portal-line:#D3E6F8;--portal-muted:#6483A5;
+}
+.portal-teacher .sidebar,.portal-operations .sidebar{
+  background:linear-gradient(180deg,#164A91 0%,#123E78 100%);
+  border-right:1px solid rgba(255,255,255,.12);color:#F7FBFF;
+}
+.portal-teacher .sidebar .brand,.portal-operations .sidebar .brand{color:#fff}
+.portal-teacher .sidebar .brand-mark,.portal-operations .sidebar .brand-mark{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:13px}
+.portal-teacher .side-link,.portal-operations .side-link{color:#D9EBFC;border-radius:11px;transition:background .18s,color .18s}
+.portal-teacher .side-link:hover,.portal-operations .side-link:hover{background:rgba(255,255,255,.11);color:#fff}
+.portal-teacher .side-link.active,.portal-operations .side-link.active{background:#EAF4FF;color:#164A91;font-weight:850;box-shadow:0 5px 16px rgba(5,34,75,.14)}
+.portal-teacher .sidebar-foot,.portal-operations .sidebar-foot{border-top:1px solid rgba(255,255,255,.16)}
+.portal-teacher .main,.portal-operations .main{background:#F2F8FF}
+.portal-teacher .app-header,.portal-operations .app-header{background:rgba(255,255,255,.94);border-bottom:1px solid #D3E6F8;backdrop-filter:blur(14px)}
+.portal-teacher .app-header h2,.portal-operations .app-header h2{color:#164A91;font-weight:850}
+.portal-teacher .content,.portal-operations .content{color:#173B63}
+.portal-teacher .welcome h1,.portal-operations .welcome h1{color:#164A91;letter-spacing:-.035em}
+.portal-teacher .welcome p,.portal-operations .welcome p{color:#6483A5}
+.portal-teacher .panel,.portal-operations .panel,
+.portal-teacher .stat-card,.portal-operations .stat-card{
+  border:1px solid #D3E6F8;background:#fff;border-radius:17px;
+  box-shadow:0 8px 26px rgba(22,74,145,.055)
+}
+.portal-teacher .panel-head,.portal-operations .panel-head{border-color:#E1EDF8}
+.portal-teacher .panel-head h3,.portal-operations .panel-head h3{color:#164A91}
+.portal-teacher .stat-label,.portal-operations .stat-label{color:#6483A5}
+.portal-teacher .stat-value,.portal-operations .stat-value{color:#164A91}
+.portal-teacher .btn-primary,.portal-operations .btn-primary{
+  background:linear-gradient(135deg,#267BC0,#164A91);border-color:#267BC0;color:#fff;
+  box-shadow:0 6px 16px rgba(38,123,192,.18)
+}
+.portal-teacher .btn-primary:hover,.portal-operations .btn-primary:hover{background:#164A91}
+.portal-teacher .btn-outline,.portal-operations .btn-outline{border-color:#B9D8F1;color:#267BC0;background:#F7FBFF}
+.portal-teacher .text-button,.portal-operations .text-button{color:#267BC0}
+.portal-teacher .table th,.portal-operations .table th{background:#F2F8FF;color:#397EAF;border-color:#D3E6F8}
+.portal-teacher .table td,.portal-operations .table td{border-color:#E1EDF8;color:#315575}
+.portal-teacher .chip,.portal-operations .chip{background:#EAF4FF;color:#267BC0;border:1px solid #D3E6F8}
+.portal-teacher .teacher-wallet-banner{
+  background:linear-gradient(112deg,#164A91 0%,#267BC0 62%,#65B9F2 100%);
+  border-color:#267BC0;box-shadow:0 12px 28px rgba(22,74,145,.14)
+}
+.portal-teacher .wallet-eyebrow{color:#D7EEFF}
+.portal-teacher .wallet-credit{color:#267BC0}
+.portal-teacher .wallet-modal-copy strong{color:#164A91}
+.portal-operations .tutor-applications-admin .panel-head h3{color:#164A91}
+.portal-operations .tutor-application-details summary{color:#267BC0}
+.portal-operations .tutor-application-details a{color:#267BC0}
+.portal-teacher .status,.portal-operations .status{border-radius:999px}
+.portal-teacher input:focus,.portal-teacher textarea:focus,.portal-teacher select:focus,
+.portal-operations input:focus,.portal-operations textarea:focus,.portal-operations select:focus{
+  outline:0;border-color:#65B9F2;box-shadow:0 0 0 3px rgba(101,185,242,.18)
+}
+@media(max-width:760px){
+ .portal-teacher .sidebar,.portal-operations .sidebar{box-shadow:12px 0 35px rgba(10,42,82,.18)}
+ .portal-teacher .app-header,.portal-operations .app-header{padding-left:14px;padding-right:14px}
+ .portal-teacher .content,.portal-operations .content{padding:18px 14px 32px}
+}
