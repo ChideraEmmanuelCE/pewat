@@ -2,7 +2,7 @@ const COOKIE = "sos_session";
 const FEE_KOBO = 500000;
 function send(res, status, payload) { res.statusCode=status; res.setHeader("Content-Type","application/json; charset=utf-8"); res.setHeader("Cache-Control","no-store"); res.end(JSON.stringify(payload)); }
 function fail(res,status,message){return send(res,status,{error:message});}
-function method(req,expected){if(req.method!==expected){fail(req,405,"Method not allowed.");return false;}return true;}
+function method(req,expected){if(req.method!==expected){req._methodNotAllowed=true;return false;}return true;}
 async function body(req){if(req.body&&typeof req.body==="object")return req.body;if(typeof req.body==="string")return JSON.parse(req.body||"{}");let raw="";for await(const chunk of req)raw+=chunk;return raw?JSON.parse(raw):{};}
 function env(){const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SECRET_KEY;if(!url||!key)throw new Error("Supabase server configuration is incomplete.");return{url:url.replace(/\/$/,""),key,publicKey:process.env.SUPABASE_PUBLISHABLE_KEY||process.env.SUPABASE_ANON_KEY||key};}
 function cookieMap(req){return Object.fromEntries(String(req.headers.cookie||"").split(";").map(v=>v.trim()).filter(Boolean).map(v=>{const i=v.indexOf("=");return[v.slice(0,i),decodeURIComponent(v.slice(i+1))];}));}
