@@ -12,6 +12,21 @@ module.exports=async function(req,res){
       c.writeSession(res,{access_token:result.access_token,refresh_token:result.refresh_token,expires_at:Date.now()+Number(result.expires_in||3600)*1000});
       return c.send(res,200,{role:profile.role==="operations"?"Operations":profile.role==="teacher"?"Teacher":"Student",profile:c.publicProfile(profile)});
     }
+    if(action==="recover"){
+      if(!c.method(req,"POST"))return;
+      const b=await c.body(req),email=c.clean(b.email,254).toLowerCase();
+      if(!c.validEmail(email))return c.fail(res,400,"Enter the email address on your student account.");
+      const redirect=c.appOrigin(req)+"/?password_recovery=1";
+      await c.authRequest("recover?redirect_to="+encodeURIComponent(redirect),{method:"POST",body:JSON.stringify({email})},true);
+      return c.send(res,200,{ok:true,message:"If an account exists for that email, a secure password reset link has been sent."});
+    }
+    if(action==="update-password"){
+      if(!c.method(req,"POST"))return;
+      const b=await c.body(req),accessToken=String(b.accessToken||""),password=String(b.password||"");
+      if(!accessToken||password.length<8||password.length>72)return c.fail(res,400,"Use a password between 8 and 72 characters.");
+      await c.authRequest("user",{method:"PUT",headers:{Authorization:"Bearer "+accessToken},body:JSON.stringify({password})},true);
+      return c.send(res,200,{ok:true});
+    }
     if(action==="logout"){
       if(!c.method(req,"POST"))return;c.clearSession(res);return c.send(res,200,{ok:true});
     }
