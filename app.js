@@ -202,7 +202,7 @@ function landing() {
           <div class="hero-trust"><span>Made for growing minds, ages 5–16</span></div>
         </div>
         <div class="hero-visual">
-          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=88" alt="Children learning together in a bright classroom" fetchpriority="high">
+          <img src="https://images.pexels.com/photos/8087854/pexels-photo-8087854.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Children learning together in a bright classroom" fetchpriority="high">
           <div class="visual-caption"><span class="caption-mark">P</span><span><strong>Learn at your own pace</strong><small>Curiosity looks good on you.</small></span></div>
         </div>
       </div>
