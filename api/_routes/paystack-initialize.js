@@ -21,15 +21,19 @@ module.exports=async function(req,res){
     if(!userId){
       let created;
       try {
-        created=await c.authRequest("admin/users",{method:"POST",body:JSON.stringify({email,password,email_confirm:true,user_metadata:{full_name:name,role:"student"}})});
+        created=await c.authRequest("admin/users",{method:"POST",body:JSON.stringify({email,password,email_confirm:true,user_metadata:{full_name:name,role:"student",registration_idempotency_key:key}})});
       } catch(e) {
-        // Never silently reuse an existing Auth user: its password may differ
-        // from the one entered in this registration attempt. Existing accounts
-        // must sign in or use the verified password-recovery flow.
+        // Recover only an account created by this exact registration attempt.
+        // Never attach a different existing account or overwrite its password.
         if(e.status===422||e.status===400||e.status===409){
-          return c.fail(res,409,"An account with this email already exists. Sign in or use Forgot password; do not pay again.");
-        }
-        throw e;
+          const listed=await c.authRequest("admin/users?page=1&per_page=1000");
+          const existing=(listed.users||[]).find(u=>String(u.email||"").toLowerCase()===email);
+          if(existing && existing.user_metadata?.role==="student" && existing.user_metadata?.registration_idempotency_key===key){
+            created=await c.authRequest("admin/users/"+existing.id,{method:"PUT",body:JSON.stringify({password,user_metadata:{...existing.user_metadata,full_name:name,role:"student",registration_idempotency_key:key}})});
+          }else{
+            return c.fail(res,409,"An account with this email already exists. Sign in or use Forgot password; do not pay again. No payment was started.");
+          }
+        } else throw e;
       }
       userId=created.id||created.user?.id;
       if(!userId) return c.fail(res,502,"Supabase did not return a student account.");
