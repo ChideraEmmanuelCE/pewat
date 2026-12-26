@@ -1,1 +1,1 @@
-module.exports=require("../../_routes/teacher-register.js");
+module.exports=require("../_routes/teacher-register.js");
