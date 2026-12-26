@@ -490,7 +490,6 @@ function renderAuthFields(role,mode){
 }
 
 function attachPasswordVisibility(){
-  $("#authFields input[type=password]")?.forEach?.(()=>{});
   document.querySelectorAll("#authFields input[type=password]").forEach(input=>{
     const field=input.closest(".field");
     if(!field||field.querySelector(".password-visibility"))return;
