@@ -1,4 +1,4 @@
-const CACHE = "pewat-school-v3";
+const CACHE = "pewat-school-v4";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./assets/pewat-mark.svg"];
 
 self.addEventListener("install", event => {
