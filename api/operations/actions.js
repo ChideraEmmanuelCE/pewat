@@ -1,1 +1,1 @@
-module.exports=require("../../_routes/operations-actions.js");
+module.exports=require("../_routes/operations-actions.js");
