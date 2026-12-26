@@ -482,7 +482,7 @@ function subjectChoiceField(legend,hint){
 
 function renderAuthFields(role,mode){
   $("#authFields").innerHTML = mode==="login"
-    ? `<div class="field"><label>Email address</label><input name="email" type="email" required placeholder="you@example.com"></div><div class="field"><label>Password</label><input name="password" type="password" required minlength="8" placeholder="Enter password"></div>`
+    ? `<div class="field"><label>Email address</label><input name="email" type="email" required placeholder="you@example.com"></div><div class="field"><label>Password</label><input name="password" type="password" required minlength="8" placeholder="Enter password"></div><button type="button" class="text-button" data-action="forgot-password" style="margin:4px 0 14px">Forgot password?</button>`
     : role==="Teacher"
       ? `<div class="field"><label>Full name</label><input name="name" required maxlength="120" placeholder="Teacher full name"></div><div class="field"><label>Email address</label><input name="email" type="email" required maxlength="254" placeholder="teacher@school.com"></div>${subjectChoiceField("Teaching subjects","Select the subjects you are qualified to teach.")}<div class="field"><label>Maximum student capacity</label><input name="capacity" type="number" min="1" max="500" value="30"></div><div class="field"><label>Password</label><input name="password" type="password" required minlength="8" maxlength="72" placeholder="At least 8 characters"></div>`
       : `<div class="field"><label>Full name</label><input name="name" required maxlength="120" placeholder="Student full name"></div><div class="field"><label>Email address</label><input name="email" type="email" required maxlength="254" placeholder="student@email.com"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label>Age</label><input name="age" type="number" min="5" max="16" required placeholder="Age 5–16"></div><div class="field"><label>School (optional)</label><input name="school" maxlength="160" placeholder="School name"></div></div>${subjectChoiceField("Choose learning subjects","Select at least one subject. You can choose both.")}<div class="field"><label>Parent or guardian name (ages 5–12)</label><input name="guardian" maxlength="120" placeholder="Guardian name"></div><div class="field"><label>Guardian contact (ages 5–12)</label><input name="guardianContact" maxlength="160" type="text" placeholder="Phone or email"></div><div class="field"><label>Password</label><input name="password" type="password" required minlength="8" maxlength="72" placeholder="At least 8 characters"></div>`;
@@ -1539,7 +1539,30 @@ function handleRoute(){
   else landing();
 }
 
+function showPasswordRecovery(accessToken){
+  app.innerHTML='<main class="auth-panel"><div class="auth-card"><div class="auth-eyebrow">Account security</div><h2>Choose a new password</h2><p>Enter a new password for your Pewat account. Use 8–72 characters.</p><form id="recoveryForm"><div class="field"><label>New password</label><input name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required placeholder="Enter new password"></div><div class="field"><label>Confirm new password</label><input name="confirmPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required placeholder="Enter it again"></div><button class="btn btn-primary" type="submit">Update password</button></form></div></main>';
+  $("#recoveryForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const fd=new FormData(e.target),password=String(fd.get("password")||""),confirm=String(fd.get("confirmPassword")||"");
+    if(password.length<8||password.length>72){toast("Use a password between 8 and 72 characters.");return;}
+    if(password!==confirm){toast("The passwords do not match.");return;}
+    const button=e.submitter;button.disabled=true;button.textContent="Updating password…";
+    try{
+      await apiRequest("/api/auth/update-password",{method:"POST",body:JSON.stringify({accessToken,password})});
+      history.replaceState(null,"",location.pathname);
+      app.innerHTML='<main class="auth-panel"><div class="auth-card"><h2>Password updated</h2><p>Your password has been updated securely. Sign in with your new password.</p><button class="btn btn-primary" data-action="login">Go to sign in</button></div></main>';
+    }catch(error){toast(error.message||"Could not update the password.");button.disabled=false;button.textContent="Update password";}
+  });
+}
+
 async function initializeApp(){
+  const recoveryParams=new URLSearchParams(location.hash.replace(/^#/,""));
+  if(new URLSearchParams(location.search).get("password_recovery")==="1"){
+    const accessToken=recoveryParams.get("access_token");
+    if(accessToken&&recoveryParams.get("type")==="recovery"){showPasswordRecovery(accessToken);return;}
+    app.innerHTML='<main class="auth-panel"><div class="auth-card"><h2>Reset link unavailable</h2><p>This password reset link is invalid or has expired. Return to sign in and request a new one.</p><button class="btn btn-primary" data-action="login">Return to sign in</button></div></main>';
+    return;
+  }
   if(new URLSearchParams(location.search).get("payment_callback")==="1"){
     await paymentCallback();
     return;
@@ -1584,6 +1607,16 @@ document.addEventListener("click",e=>{
   if(action==="register"){
     if(location.hash==="#register") auth("register");
     else location.hash="#register";
+  }
+  if(action==="forgot-password"){
+    const email=String($("#authFields input[name=email]")?.value||"").trim().toLowerCase();
+    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){toast("Enter your account email first.");return;}
+    const button=e.target.closest('[data-action="forgot-password"]');
+    button.disabled=true;
+    apiRequest("/api/auth/recover",{method:"POST",body:JSON.stringify({email})})
+      .then(result=>toast(result.message||"Check your email for a secure password reset link."))
+      .catch(error=>toast(error.message||"Could not send the password reset email."))
+      .finally(()=>{if(button.isConnected)button.disabled=false;});
   }
   if(action==="landing"){location.hash="";handleRoute()}
   if(action==="menu"){
@@ -1651,7 +1684,7 @@ document.addEventListener("keydown",e=>{
 });
 
 if("serviceWorker" in navigator && location.protocol!=="file:"){
-  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=20261225-sean-refresh-3").catch(()=>{}));
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js?v=20261226-pewat-auth-recovery-1").catch(()=>{}));
 }
 
 initializeApp();
