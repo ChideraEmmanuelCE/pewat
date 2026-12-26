@@ -1,1 +1,1 @@
-module.exports=require("../../_routes/student-data.js");
+module.exports=require("../_routes/student-data.js");
