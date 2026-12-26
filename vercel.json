@@ -29,6 +29,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "/api/index?path=$1"
+    },
+    {
       "source": "/become-a-tutor",
       "destination": "/index.html"
     },
