@@ -4,10 +4,10 @@
   "start_url": "./",
   "display": "standalone",
   "background_color": "#FFF8F1",
-  "theme_color": "#242326",
+  "theme_color": "#FFF8F1",
   "icons": [
     {
-      "src": "/assets/sean-school-logo.svg",
+      "src": "/assets/pewat-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
