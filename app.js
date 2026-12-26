@@ -34,10 +34,23 @@ function escapeHTML(value){
 
 async function apiRequest(path,options={}){
   const response=await fetch(path,{credentials:"same-origin",...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
-  const payload=await response.json().catch(()=>({}));
+  const contentType=response.headers.get("content-type")||"";
+  const raw=await response.text();
+  let payload={};
+  try{payload=raw?JSON.parse(raw):{};}catch{}
   if(!response.ok){
-    const error=new Error(payload.error||"The request could not be completed.");
+    const detail=payload.error||payload.message||payload.msg;
+    const responseType=contentType.split(";")[0]||"unknown response";
+    const error=new Error(detail||`Request to ${path} failed (HTTP ${response.status}; ${responseType}).`);
     error.status=response.status;
+    error.responseType=responseType;
+    console.error("[Pewat API request failed]",{path,status:response.status,responseType,body:raw.slice(0,400)});
+    throw error;
+  }
+  if(raw&&!Object.keys(payload).length){
+    const error=new Error(`The server returned an unexpected response for ${path} (HTTP ${response.status}).`);
+    error.status=response.status;
+    console.error("[Pewat API returned non-JSON]",{path,status:response.status,responseType:contentType.split(";")[0]||"unknown"});
     throw error;
   }
   return payload;
