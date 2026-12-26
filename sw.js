@@ -1,5 +1,5 @@
-const CACHE = "pewat-school-v1";
-const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./assets/sean-school-logo.svg"];
+const CACHE = "pewat-school-v2";
+const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./assets/pewat-mark.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
